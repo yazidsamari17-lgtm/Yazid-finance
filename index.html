@@ -118,11 +118,13 @@
     </section>
 
     <section class="section section-alt" id="galerie"><div class="section-shell">
-      <div class="section-heading reveal"><div><span class="section-label">06 — GALERIE PROFESSIONNELLE</span><h2>Les expériences<br><em>en images.</em></h2></div><p class="section-intro">Visites d'entreprises, formations, ateliers et événements professionnels. Cette galerie sera enrichie au fil de mon parcours.</p></div>
+      <div class="section-heading reveal"><div><span class="section-label">06 — GALERIE PROFESSIONNELLE</span><h2>Galerie<br><em>professionnelle</em></h2></div><p class="section-intro">Quelques instants qui témoignent de mon parcours, de mes rencontres et de mon évolution personnelle et professionnelle.</p></div>
+      <div class="gallery-filters" id="galerieFiltres" role="group" aria-label="Filtrer les photographies" hidden></div>
       <div class="gallery-grid" id="galerieGrille" hidden></div>
-      <div class="gallery-empty reveal" id="galerieVide"><div class="gallery-icon">▧</div><div><h3>Les premières images arrivent bientôt.</h3><p>La sortie d'entreprise prévue avec SEAL-GESTION pourra inaugurer cette galerie.</p><span class="tag">GALERIE EN PRÉPARATION</span></div></div>
+      <p class="gallery-status" id="galerieStatut" role="status" aria-live="polite" hidden></p>
+      <div class="gallery-empty reveal" id="galerieVide" role="status" aria-live="polite"><div class="gallery-icon" aria-hidden="true">▧</div><div><h3 id="galerieVideTitre">Chargement de la galerie…</h3><p id="galerieVideTexte">Les photographies seront ajoutées ici au fil de mon parcours.</p><span class="tag">GALERIE PROFESSIONNELLE</span></div></div>
       <p class="micro-note">Les photos de personnes identifiables seront publiées avec leur accord et dans le respect des règles de confidentialité des organisations.</p>
-      <dialog class="lightbox" id="lightbox" aria-label="Visionneuse de photos"><div class="lightbox-inner"><button class="lightbox-btn lightbox-close" id="lbClose" type="button" aria-label="Fermer">×</button><button class="lightbox-btn lightbox-prev" id="lbPrev" type="button" aria-label="Photo précédente">‹</button><img id="lbImg" alt=""><p id="lbCap"></p><button class="lightbox-btn lightbox-next" id="lbNext" type="button" aria-label="Photo suivante">›</button></div></dialog>
+      <dialog class="lightbox" id="lightbox" aria-labelledby="lbCap"><div class="lightbox-inner"><button class="lightbox-btn lightbox-close" id="lbClose" type="button" aria-label="Fermer la visionneuse">×</button><button class="lightbox-btn lightbox-prev" id="lbPrev" type="button" aria-label="Photo précédente">‹</button><img id="lbImg" alt=""><p id="lbCap"></p><button class="lightbox-btn lightbox-next" id="lbNext" type="button" aria-label="Photo suivante">›</button></div></dialog>
     </div></section>
 
     <section class="section section-shell ambitions"><div class="ambition-card reveal"><div><span class="section-label">CAP PROFESSIONNEL</span><h2>Construire aujourd'hui<br>la finance de demain.</h2><p>À court terme : renforcer mes compétences et obtenir une première expérience en banque. À long terme : évoluer vers l'analyse financière et la gestion de portefeuille.</p></div><div class="ambition-target"><span>OBJECTIF À LONG TERME</span><strong>Portfolio<br>Management</strong><b>↗</b></div></div></section>

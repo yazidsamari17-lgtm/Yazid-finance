@@ -1,3 +1,46 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "fichier": "portrait-beige.webp",
+      "titre": "Portrait aux tons beiges",
+      "legende": "Portrait professionnel.",
+      "categorie": "Portraits professionnels",
+      "alt": "Portrait professionnel aux tons beiges."
+    },
+    {
+      "fichier": "portrait-cinematique.webp",
+      "titre": "Portrait cinématique",
+      "legende": "Portrait professionnel.",
+      "categorie": "Style et élégance",
+      "alt": "Portrait professionnel en ambiance cinématique."
+    },
+    {
+      "fichier": "portrait-cravate-grise.webp",
+      "titre": "Portrait en cravate grise",
+      "legende": "Style professionnel.",
+      "categorie": "Style et élégance",
+      "alt": "Portrait professionnel avec une cravate grise."
+    },
+    {
+      "fichier": "portrait-ceremonie.webp",
+      "titre": "Portrait de cérémonie",
+      "legende": "Un moment de cérémonie.",
+      "categorie": "Événements et cérémonies",
+      "alt": "Portrait pris lors d'une cérémonie."
+    },
+    {
+      "fichier": "portrait-debout.webp",
+      "titre": "Portrait en pied",
+      "legende": "Portrait professionnel.",
+      "categorie": "Portraits professionnels",
+      "alt": "Portrait professionnel en position debout."
+    },
+    {
+      "fichier": "portrait-assis.webp",
+      "titre": "Portrait assis",
+      "legende": "Portrait professionnel.",
+      "categorie": "Portraits professionnels",
+      "alt": "Portrait professionnel en position assise."
+    }
+  ]
 }
