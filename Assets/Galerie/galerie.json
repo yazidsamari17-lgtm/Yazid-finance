@@ -28,19 +28,5 @@
       "categorie": "Événements et cérémonies",
       "alt": "Portrait pris lors d'une cérémonie."
     },
-    {
-      "fichier": "portrait-debout.webp",
-      "titre": "Portrait en pied",
-      "legende": "Portrait professionnel.",
-      "categorie": "Portraits professionnels",
-      "alt": "Portrait professionnel en position debout."
-    },
-    {
-      "fichier": "portrait-assis.webp",
-      "titre": "Portrait assis",
-      "legende": "Portrait professionnel.",
-      "categorie": "Portraits professionnels",
-      "alt": "Portrait professionnel en position assise."
-    }
   ]
 }
