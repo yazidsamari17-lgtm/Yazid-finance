@@ -1,15 +1,15 @@
 {
   "photos": [
     {
-      "fichier": "portrait-beige.webp",
-      "titre": "Portrait aux tons beiges",
+      "fichier": "photo_classe_assis.webp",
+      "titre": "Remise de diplôme 1",
       "legende": "Portrait professionnel.",
       "categorie": "Portraits professionnels",
       "alt": "Portrait professionnel aux tons beiges."
     },
     {
-      "fichier": "portrait-cinematique.webp",
-      "titre": "Portrait cinématique",
+      "fichier": "photo_classe_debout.webp",
+      "titre": "Remise de diplôme 2",
       "legende": "Portrait professionnel.",
       "categorie": "Style et élégance",
       "alt": "Portrait professionnel en ambiance cinématique."
