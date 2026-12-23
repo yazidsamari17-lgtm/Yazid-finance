@@ -1,23 +1,16 @@
 # Galerie professionnelle
 
-Pour ajouter une photo :
+Les photos sont référencées dans `galerie.json` et stockées dans ce dossier. Les six fichiers WebP prévus sont :
 
-1. Déposez le fichier image dans `assets/galerie/` (JPG, JPEG, PNG, WEBP, GIF ou AVIF).
-2. Ajoutez une entrée dans `galerie.json` en reprenant le modèle ci-dessous.
+- `portrait-beige.webp`
+- `portrait-cinematique.webp`
+- `portrait-cravate-grise.webp`
+- `portrait-ceremonie.webp`
+- `portrait-debout.webp`
+- `portrait-assis.webp`
 
-```json
-{
-  "photos": [
-    {
-      "fichier": "visite-seal-gestion.jpg",
-      "titre": "Visite d'entreprise",
-      "legende": "Découverte du cabinet SEAL-GESTION",
-      "date": "Décembre 2026",
-      "categorie": "Visite",
-      "alt": "Description de la photo"
-    }
-  ]
-}
-```
+Ajoutez les photographies manuellement. Une entrée dont le fichier image n'est pas encore présent est ignorée proprement par la galerie.
 
-Le champ `fichier` est obligatoire. Les autres champs sont facultatifs. Ne publiez des photos de personnes identifiables qu'avec leur accord.
+Chaque entrée de `galerie.json` renseigne le nom du fichier, un titre, une légende, une catégorie et un texte alternatif. Les catégories disponibles sont `Portraits professionnels`, `Style et élégance` et `Événements et cérémonies`. Utilisez le format WebP et un texte alternatif qui décrit réellement la photo.
+
+Ne publiez des photos de personnes identifiables qu'avec leur accord et dans le respect des règles de confidentialité des organisations.
