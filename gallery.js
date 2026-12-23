@@ -9,7 +9,7 @@
   if (!grid) return;
 
   const BASE = 'Assets/Galerie/';
-  const NOM_VALIDE = /^[a-z0-9][a-z0-9_-]*\.webp$/i;
+  const NOM_VALIDE = /^[a-z0-9][a-z0-9_-]*\.(?:webp|jpe?g)$/i;
   const CATEGORIES = ['Portraits professionnels', 'Style et élégance', 'Événements et cérémonies'];
   const emptyTitle = document.getElementById('galerieVideTitre');
   const emptyText = document.getElementById('galerieVideTexte');
