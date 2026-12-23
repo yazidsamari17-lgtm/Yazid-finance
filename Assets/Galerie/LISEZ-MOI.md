@@ -1,13 +1,11 @@
 # Galerie professionnelle
 
-Les photos sont référencées dans `galerie.json` et stockées dans ce dossier. Les six fichiers WebP prévus sont :
+Les photos sont référencées dans `galerie.json` et stockées dans ce dossier. Les fichiers WebP actuellement publiés sont :
 
-- `portrait-beige.webp`
-- `portrait-cinematique.webp`
-- `portrait-cravate-grise.webp`
-- `portrait-ceremonie.webp`
-- `portrait-debout.webp`
-- `portrait-assis.webp`
+- `photo_classe_assis.webp`
+- `photo_classe_debout.webp`
+- `photo_pro1.webp`
+- `photo_pro_assis.webp`
 
 Ajoutez les photographies manuellement. Une entrée dont le fichier image n'est pas encore présent est ignorée proprement par la galerie.
 

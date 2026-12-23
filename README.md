@@ -50,14 +50,14 @@ Le projet est un site statique : aucun framework ni commande de compilation n'es
 
 ## Galerie
 
-Placer les images dans `assets/galerie/`, puis les déclarer dans `assets/galerie/galerie.json`. Le modèle et les consignes se trouvent dans `assets/galerie/LISEZ-MOI.md`.
+Placer les images dans `Assets/Galerie/`, puis les déclarer dans `Assets/Galerie/galerie.json`. Le modèle et les consignes se trouvent dans `Assets/Galerie/LISEZ-MOI.md`.
 
 ## Dépendances externes
 
-- Google Fonts : DM Sans et Manrope.
-- Chart.js 4.4.1 via jsDelivr pour les graphiques.
+- Aucun CDN n'est requis au démarrage du site.
+- La bibliothèque locale `Assets/vendor/chart.umd.js` fournit les graphiques.
 
-Les fonctions principales du site (navigation, progression de lecture, animations, année du pied de page) restent indépendantes de Chart.js. Les graphiques nécessitent une connexion internet pour charger la bibliothèque externe.
+Les fonctions principales du site (navigation, progression de lecture, animations, année du pied de page) restent indépendantes de la bibliothèque graphique. Les polices utilisent des familles système.
 
 ## À vérifier avant publication
 

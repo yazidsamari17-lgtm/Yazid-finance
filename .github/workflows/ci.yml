@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JavaScript syntax
+        run: |
+          for file in $(find . -name '*.js' -not -path './.git/*'); do
+            node --check "$file"
+          done
+
+      - name: Validate JSON
+        run: python3 -m json.tool Assets/Galerie/galerie.json >/dev/null
+
+      - name: Validate local HTML references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+
+              def handle_starttag(self, tag, attrs):
+                  data = dict(attrs)
+                  for key in ('href', 'src'):
+                      if key in data:
+                          self.refs.append(data[key])
+
+          failures = []
+          for page in (Path('index.html'), Path('Projets/sonatel.html')):
+              parser = Parser()
+              parser.feed(page.read_text(encoding='utf-8'))
+              for ref in parser.refs:
+                  if ref.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+                      continue
+                  path = ref.split('#', 1)[0].split('?', 1)[0]
+                  if path and not (page.parent / path).exists():
+                      failures.append(f'{page}: {ref}')
+
+          if failures:
+              raise SystemExit('Broken local references:\n' + '\n'.join(failures))
+          PY
