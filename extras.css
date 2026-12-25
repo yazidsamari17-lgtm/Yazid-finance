@@ -126,3 +126,15 @@ table.data td{color:#c0d1e7}
     transition: none !important;
   }
 }
+@media (max-width: 680px) {
+  .site-header {
+    backdrop-filter: none;
+    background: #080d18;
+  }
+  .gallery-grid { transition: none; }
+  .gallery-item,
+  .gallery-item:hover {
+    transform: none;
+    transition: none;
+  }
+}
