@@ -145,4 +145,4 @@ table.data td{color:#c0d1e7}
   backdrop-filter: none !important;
 }
 .reveal { opacity: 1 !important; transform: none !important; }
-.progress-bar, .hero-glow, #financeChart { display: none !important; }
+.progress-bar, .hero-glow
