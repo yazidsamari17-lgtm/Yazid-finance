@@ -76,7 +76,7 @@
       const count = period && period.value === '6' ? 6 : 12;
       const dataLabels = labels12.slice(-count);
       const dataValues = values.slice(-count);
-      const common = { responsive: true, maintainAspectRatio: false, plugins: {
+      const common = { animation: false, devicePixelRatio: 1, responsive: true, maintainAspectRatio: false, plugins: {
         legend: { labels: { color: '#a9bad0', usePointStyle: true, boxWidth: 8 } },
         tooltip: { backgroundColor: '#15263d', titleColor: '#fff', bodyColor: '#dce7f7', borderColor: '#35577d', borderWidth: 1 }
       }};
