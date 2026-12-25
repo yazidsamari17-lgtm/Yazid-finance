@@ -139,3 +139,11 @@ table.data td{color:#c0d1e7}
   }
 }
 #galerieGrille { display: none !important; }
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+.reveal { opacity: 1 !important; transform: none !important; }
+.progress-bar, .hero-glow, #financeChart { display: none !important; }
