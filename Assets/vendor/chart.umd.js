@@ -7,24 +7,24 @@
       this.ctx = canvas.getContext('2d');
       this.config = config;
       this.resize = () => this.draw();
-      this.canvas.addEventListener('resize', this.resize);
       this.observer = typeof ResizeObserver === 'function'
         ? new ResizeObserver(this.resize)
         : null;
-      if (this.observer) this.observer.observe(canvas);
+      if (this.observer) this.observer.observe(canvas.parentElement || canvas);
+      else window.addEventListener('resize', this.resize);
       this.draw();
     }
 
     destroy() {
       if (this.observer) this.observer.disconnect();
-      this.canvas.removeEventListener('resize', this.resize);
+      else window.removeEventListener('resize', this.resize);
       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
     draw() {
       const rect = this.canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const ratio = window.devicePixelRatio || 1;
+      const ratio = this.config.options?.devicePixelRatio || window.devicePixelRatio || 1;
       this.canvas.width = Math.max(1, Math.round(rect.width * ratio));
       this.canvas.height = Math.max(1, Math.round(rect.height * ratio));
       this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -49,7 +49,8 @@
       ctx.lineWidth = 1;
 
       const max = Math.max(...values, 1);
-      const min = 0;
+      const min = Math.min(...values, 0);
+      const range = max - min || 1;
       for (let i = 0; i <= 4; i++) {
         const y = scale.bottom - ((scale.bottom - scale.top) * i / 4);
         ctx.beginPath();
@@ -57,7 +58,7 @@
         ctx.lineTo(scale.right, y);
         ctx.stroke();
         ctx.textAlign = 'right';
-        ctx.fillText(String(Math.round(min + (max - min) * i / 4)), scale.left - 8, y);
+        ctx.fillText(String(Math.round(min + range * i / 4)), scale.left - 8, y);
       }
 
       const count = labels.length;
@@ -67,14 +68,14 @@
         const x = scale.left + ((scale.right - scale.left) * i / Math.max(1, count - 1));
         ctx.fillText(label, x, scale.bottom + 8);
       });
-      return { scale, max };
+      return { scale, min, range };
     }
 
     drawLine(rect) {
       const data = this.config.data;
       const labels = data.labels;
       const values = data.datasets.flatMap(dataset => dataset.data);
-      const { scale, max } = this.drawGrid(rect, labels, values);
+      const { scale, min, range } = this.drawGrid(rect, labels, values);
       const ctx = this.ctx;
 
       data.datasets.forEach(dataset => {
@@ -84,7 +85,7 @@
         ctx.lineWidth = dataset.borderWidth || 2;
         dataset.data.forEach((value, i) => {
           const x = scale.left + ((scale.right - scale.left) * i / Math.max(1, labels.length - 1));
-          const y = scale.bottom - ((scale.bottom - scale.top) * value / max);
+          const y = scale.bottom - ((scale.bottom - scale.top) * (value - min) / range);
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
@@ -96,10 +97,11 @@
       const data = this.config.data;
       const labels = data.labels;
       const values = data.datasets.flatMap(dataset => dataset.data);
-      const { scale, max } = this.drawGrid(rect, labels, values);
+      const { scale, min, range } = this.drawGrid(rect, labels, values);
       const ctx = this.ctx;
       const groupWidth = (scale.right - scale.left) / labels.length;
       const barWidth = Math.min(42, (groupWidth * 0.72) / data.datasets.length);
+      const zeroY = scale.bottom - ((scale.bottom - scale.top) * (0 - min) / range);
 
       data.datasets.forEach((dataset, datasetIndex) => {
         ctx.fillStyle = dataset.backgroundColor || '#55a6ff';
@@ -107,8 +109,8 @@
           const center = scale.left + groupWidth * (i + 0.5);
           const width = barWidth;
           const x = center - (data.datasets.length * width) / 2 + datasetIndex * width;
-          const height = (scale.bottom - scale.top) * value / max;
-          ctx.fillRect(x, scale.bottom - height, width - 3, height);
+          const valueY = scale.bottom - ((scale.bottom - scale.top) * (value - min) / range);
+          ctx.fillRect(x, Math.min(zeroY, valueY), width - 3, Math.abs(zeroY - valueY));
         });
       });
     }

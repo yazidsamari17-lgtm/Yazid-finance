@@ -67,6 +67,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .chart-card h3{font:700 18px Manrope,sans-serif;margin:0 0 6px}
 .chart-card p{color:#8ea2bd;font-size:13px;margin:0 0 16px}
 .chart-box{position:relative;height:300px}
+.chart-wrap canvas,.chart-box canvas{display:block;width:100%;height:100%}
 .table-wrap{overflow-x:auto;border:1px solid #263b56}
 table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
 table.data th,table.data td{padding:11px 14px;text-align:right;border-bottom:1px solid #1f3149}
@@ -107,42 +108,12 @@ table.data td{color:#c0d1e7}
   .lightbox img{max-height:72vh}
   .lightbox-btn{width:42px;height:42px}
 }
-@media(max-width:360px){.gallery-grid{grid-template-columns:1fr}}
+@media(max-width:360px){.gallery-grid{grid-template-columns:1fr}.orbit-two{width:100vw;height:100vw}}
 
 /* Ajustements de robustesse et d'accessibilité */
 :focus-visible { outline: 2px solid #75bdff; outline-offset: 4px; }
 [hidden] { display: none !important; }
-.chart-wrap { min-height: 280px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
-/* TEST : désactivation des animations Reveal sur mobile */
-@media (max-width: 680px) {
-  .reveal,
-  .reveal.visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-@media (max-width: 680px) {
-  .site-header {
-    backdrop-filter: none;
-    background: #080d18;
-  }
-  .gallery-grid { transition: none; }
-  .gallery-item,
-  .gallery-item:hover {
-    transform: none;
-    transition: none;
-  }
-}
-*, *::before, *::after {
-  animation: none !important;
-  transition: none !important;
-  filter: none !important;
-  backdrop-filter: none !important;
-}
-.reveal { opacity: 1 !important; transform: none !important; }
-.progress-bar, .hero-glow
